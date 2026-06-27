@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W++ Compiler | Scanner & Parser</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <div>
+      <div class="header-title">W++ Compiler</div>
+      <div class="header-sub">Scanner · Parser · Lexical &amp; Syntax Analysis</div>
+    </div>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="page active">
+  <div class="home-container">
+    <div class="home-card">
+      <div class="project-name">W++ Compiler</div>
+      <div class="team-section">
+        <h3>Group Members</h3>
+        <div class="member"><span class="member-name">Amna Naseer</span><span class="member-reg">23-CS-150</span></div>
+        <div class="member"><span class="member-name">Samia Shoukat</span><span class="member-reg">23-CS-86</span></div>
+        <div class="member"><span class="member-name">Aneeqa Imran</span><span class="member-reg">23-CS-32</span></div>
+      </div>
+      <div class="home-btn-row">
+        <button class="home-tool-btn" id="startScannerBtn">
+          <span class="home-tool-icon">⬡</span>
+          <span class="home-tool-label">Scanner</span>
+          <span class="home-tool-sub">Lexical Analysis</span>
+        </button>
+        <button class="home-tool-btn" id="startParserBtn">
+          <span class="home-tool-icon">◈</span>
+          <span class="home-tool-label">Parser</span>
+          <span class="home-tool-sub">Syntax Analysis</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCANNER INPUT PAGE (Upload + Editor tabs) -->
+<div id="scannerInputPage" class="page">
+  <div class="scanner-input-wrapper">
+    <div class="scanner-input-card">
+      <div class="scanner-header-row">
+        <div>
+          <div class="scanner-input-title">⬡ Scanner — Lexical Analysis</div>
+          <div class="scanner-input-sub">Upload a .wpp file  or  write code directly in the editor</div>
+        </div>
+        <button class="btn-nav" id="scannerBackBtn">← Home</button>
+      </div>
+
+      <!-- Tab switcher -->
+      <div class="scanner-tabs">
+        <button class="stab active" id="stabUpload" onclick="switchScannerTab('upload')">📁 Upload File</button>
+        <button class="stab" id="stabEditor" onclick="switchScannerTab('editor')">✏️ Code Editor</button>
+      </div>
+
+      <!-- Upload panel -->
+      <div id="scannerUploadPanel" class="stab-panel active">
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileUploadInput" accept=".wpp" />
+          <div class="upload-icon">⬡</div>
+          <label class="upload-label">Click or drag a .wpp file here</label>
+          <div id="fileInfo" class="file-info"></div>
+        </div>
+      </div>
+
+      <!-- Code editor panel -->
+      <div id="scannerEditorPanel" class="stab-panel">
+        <div class="scan-editor-top">
+          <div class="scan-editor-top-left">
+            <span class="scan-editor-hint">Write W++ code below, then click Scan</span>
+            <div class="scan-editor-actions">
+              <button class="scan-sample-btn" id="scanSampleBtn">✦ Load Sample</button>
+              <button class="scan-clear-btn" id="scanClearBtn">✕ Clear</button>
+            </div>
+          </div>
+          <button class="btn-scan-run" id="scanEditorRunBtn">▶ Scan Code</button>
+        </div>
+        <div class="scan-editor-wrap">
+          <div class="line-numbers" id="scanLineNums"></div>
+          <textarea id="scanEditorInput" spellcheck="false" placeholder="// Write W++ code here...
+int main() {
+    int x = 10;
+    return 0;
+}"></textarea>
+        </div>
+        <div class="scan-editor-status" id="scanEditorStatus">
+          <span class="scan-status-dot"></span>
+          <span id="scanStatusText">Ready — write some W++ code and press Scan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCANNER RESULT PAGE -->
+<div id="resultPage" class="page">
+  <div class="result-wrapper">
+    <div class="result-header">
+      <h3>Lexical Analysis Report</h3>
+      <div class="header-buttons">
+        <button class="file-name-btn" id="currentFileBtn">No file loaded</button>
+        <button class="action-btn change-file-btn" id="changeFileBtn">Change File</button>
+        <button class="action-btn" id="backToEditorBtn">← Back</button>
+        <button class="action-btn home-action-btn" id="resultHomeBtn">Home</button>
+      </div>
+    </div>
+    <div class="result-scroll" id="resultScroll">
+      <div id="reportContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PARSER PAGE -->
+<div id="parserPage" class="page">
+  <div class="parser-layout">
+    <div class="parser-left">
+      <div class="parser-actions">
+        <button class="parse-btn" id="parseBtn">▶ Parse</button>
+        <button class="clear-btn" id="clearParserBtn">Clear</button>
+        <button class="upload-wpp-btn" id="parserUploadBtn" title="Upload a .wpp file">⬆ Upload .wpp</button>
+        <input type="file" id="parserFileInput" accept=".wpp" style="display:none" />
+        <div class="sample-btns">
+          <button class="sample-pill" id="sampleValidBtn">✓ Valid Sample</button>
+        </div>
+        <button class="btn-nav" style="margin-left:auto;padding:0.35rem 0.9rem;font-size:0.65rem" id="parserHomeBtn">← Home</button>
+      </div>
+      <div class="pane-header"><b>SOURCE.wpp</b> <span>W++ code editor</span></div>
+      <div class="editor-wrapper">
+        <div class="line-numbers" id="parserLineNums"></div>
+        <textarea id="parserInput" spellcheck="false" placeholder="// Write or paste W++ code here...
+int main() {
+    int x = 10;
+    if (x > 0) {
+        x = x + 1;
+    }
+    return 0;
+}"></textarea>
+      </div>
+      <div class="pstatus" id="parserStatus"><span>Ready</span></div>
+    </div>
+    <div class="parser-right">
+      <div class="parser-tabs">
+        <div class="ptab active" data-tab="errors">Errors &amp; Warnings</div>
+        <div class="ptab" data-tab="ast">Parse Tree</div>
+        <div class="ptab" data-tab="tokens">Token Stream</div>
+      </div>
+      <div class="ptab-content active" id="ptab-errors">
+        <div class="empty-pane" id="errEmpty">Press Parse to analyse syntax</div>
+        <div id="errContent" style="display:none"></div>
+      </div>
+      <div class="ptab-content" id="ptab-ast">
+        <div class="empty-pane" id="astEmpty">Parse tree will appear here</div>
+        <div class="ast-wrap" id="astContent" style="display:none"></div>
+      </div>
+      <div class="ptab-content" id="ptab-tokens">
+        <div class="empty-pane" id="tokEmpty">Token stream will appear here</div>
+        <div id="tokContent" style="display:none; padding:0.75rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="scanner.js"></script>
+<script src="semantic.js"></script>
+<script src="parser.js"></script>
+</body>
+</html>
